@@ -1,3 +1,30 @@
 [gd_scene format=3 uid="uid://dkkd782435bgv"]
 
+[ext_resource type="Script" uid="uid://i71stigy0304" path="res://scripts/game.gd" id="1_lbhrr"]
+[ext_resource type="Texture2D" uid="uid://ds2h4oaqh3tgo" path="res://assets/textures/sprite_0.png" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://kuk451ixdjp7" path="res://scenes/player.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://bs474s1g4pbr0" path="res://scenes/obstacle_spawner.tscn" id="3_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://c3alwsjvy6f3v" path="res://scenes/platform.tscn" id="5_iywne"]
+
 [node name="Game" type="Node2D" unique_id=1919665115]
+script = ExtResource("1_lbhrr")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=796277044]
+position = Vector2(539, 173)
+scale = Vector2(9.195313, 9.195313)
+texture = ExtResource("1_uwrxv")
+
+[node name="Background2" type="Sprite2D" parent="." unique_id=1525758193]
+position = Vector2(670, 216.99998)
+scale = Vector2(9.195313, 9.195313)
+texture = ExtResource("1_uwrxv")
+
+[node name="ObstacleSpawner" parent="." unique_id=83031734 instance=ExtResource("3_lbhrr")]
+position = Vector2(2000, 400)
+
+[node name="Player" parent="." unique_id=1071911256 instance=ExtResource("2_yqjtg")]
+position = Vector2(136, 242)
+
+[node name="Platform" parent="." unique_id=682576952 instance=ExtResource("5_iywne")]
+position = Vector2(197, 384)
+scale = Vector2(2, 2)
