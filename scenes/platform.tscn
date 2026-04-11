@@ -5,7 +5,8 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nlgqw"]
 size = Vector2(64, 17)
 
-[node name="Platform" type="Node2D" unique_id=682576952]
+[node name="Platform" type="CharacterBody2D" unique_id=1377535225]
+scale = Vector2(2, 2)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=265472298]
 texture = ExtResource("1_ba0x2")

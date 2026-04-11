@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://j8l8o2sksw5r"
-path="res://.godot/imported/pipe.png-a2176cf7a4c88df57e6290aabfe0de3a.ctex"
+uid="uid://dchjssyfcbmc3"
+path="res://.godot/imported/background.png-db55ec47224fbca7de3496d6823058f9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/pipe.png"
-dest_files=["res://.godot/imported/pipe.png-a2176cf7a4c88df57e6290aabfe0de3a.ctex"]
+source_file="res://assets/textures/background.png"
+dest_files=["res://.godot/imported/background.png-db55ec47224fbca7de3496d6823058f9.ctex"]
 
 [params]
 

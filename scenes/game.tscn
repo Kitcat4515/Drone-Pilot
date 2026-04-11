@@ -1,30 +1,61 @@
 [gd_scene format=3 uid="uid://dkkd782435bgv"]
 
 [ext_resource type="Script" uid="uid://i71stigy0304" path="res://scripts/game.gd" id="1_lbhrr"]
-[ext_resource type="Texture2D" uid="uid://ds2h4oaqh3tgo" path="res://assets/textures/sprite_0.png" id="1_uwrxv"]
+[ext_resource type="Texture2D" uid="uid://dchjssyfcbmc3" path="res://assets/textures/background.png" id="2_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://kuk451ixdjp7" path="res://scenes/player.tscn" id="2_yqjtg"]
-[ext_resource type="PackedScene" uid="uid://bs474s1g4pbr0" path="res://scenes/obstacle_spawner.tscn" id="3_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://c3alwsjvy6f3v" path="res://scenes/platform.tscn" id="5_iywne"]
 
 [node name="Game" type="Node2D" unique_id=1919665115]
 script = ExtResource("1_lbhrr")
 
-[node name="Background" type="Sprite2D" parent="." unique_id=796277044]
-position = Vector2(539, 173)
-scale = Vector2(9.195313, 9.195313)
-texture = ExtResource("1_uwrxv")
+[node name="Backgrounds" type="Node" parent="." unique_id=1198976314]
 
-[node name="Background2" type="Sprite2D" parent="." unique_id=1525758193]
-position = Vector2(670, 216.99998)
-scale = Vector2(9.195313, 9.195313)
-texture = ExtResource("1_uwrxv")
+[node name="Background" type="Sprite2D" parent="Backgrounds" unique_id=708045329]
+position = Vector2(480.5, 484.00006)
+scale = Vector2(7.5546875, 7.5546875)
+texture = ExtResource("2_lbhrr")
 
-[node name="ObstacleSpawner" parent="." unique_id=83031734 instance=ExtResource("3_lbhrr")]
-position = Vector2(2000, 400)
+[node name="Background2" type="Sprite2D" parent="Backgrounds" unique_id=337457389]
+position = Vector2(1445.9999, 484.00006)
+scale = Vector2(7.5546875, 7.5546875)
+texture = ExtResource("2_lbhrr")
 
-[node name="Player" parent="." unique_id=1071911256 instance=ExtResource("2_yqjtg")]
-position = Vector2(136, 242)
+[node name="Background3" type="Sprite2D" parent="Backgrounds" unique_id=750270244]
+position = Vector2(2411, 483)
+scale = Vector2(7.5546875, 7.5546875)
+texture = ExtResource("2_lbhrr")
+
+[node name="Background4" type="Sprite2D" parent="Backgrounds" unique_id=813226639]
+position = Vector2(3377, 483)
+scale = Vector2(7.5546875, 7.5546875)
+texture = ExtResource("2_lbhrr")
+
+[node name="Background5" type="Sprite2D" parent="Backgrounds" unique_id=2106629809]
+position = Vector2(4343, 483)
+scale = Vector2(7.5546875, 7.5546875)
+texture = ExtResource("2_lbhrr")
+
+[node name="Background6" type="Sprite2D" parent="Backgrounds" unique_id=665745904]
+position = Vector2(5308, 483)
+scale = Vector2(7.5546875, 7.5546875)
+texture = ExtResource("2_lbhrr")
+
+[node name="Background7" type="Sprite2D" parent="Backgrounds" unique_id=1764607416]
+position = Vector2(6275, 483)
+scale = Vector2(7.5546875, 7.5546875)
+texture = ExtResource("2_lbhrr")
 
 [node name="Platform" parent="." unique_id=682576952 instance=ExtResource("5_iywne")]
-position = Vector2(197, 384)
-scale = Vector2(2, 2)
+z_index = 5
+position = Vector2(229, 318)
+
+[node name="Player" parent="." unique_id=1071911256 instance=ExtResource("2_yqjtg")]
+z_index = 10
+position = Vector2(223, 276)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1910012009]
+limit_left = 0
+limit_top = 0
+limit_bottom = 950
+limit_smoothed = true
+position_smoothing_enabled = true
