@@ -1,39 +1,20 @@
 [gd_scene format=3 uid="uid://4uipnj266trc"]
 
-[ext_resource type="Script" uid="uid://ckqgs5tiy7eh4" path="res://scripts/obstacle.gd" id="1_7ukg5"]
-[ext_resource type="Texture2D" uid="uid://j8l8o2sksw5r" path="res://assets/textures/pipe.png" id="2_drdry"]
+[ext_resource type="Texture2D" uid="uid://bwbcbdkjyxpsp" path="res://assets/textures/obstacle.png" id="2_drdry"]
+
+[sub_resource type="GDScript" id="GDScript_7ukg5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cjuko"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sh7k1"]
-size = Vector2(72, 1586)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_i4xvc"]
-size = Vector2(72, 495)
+size = Vector2(83, 508)
 
 [node name="Obstacle" type="CharacterBody2D" unique_id=1596821295]
-script = ExtResource("1_7ukg5")
+script = SubResource("GDScript_7ukg5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=523423961]
+position = Vector2(47.5, 190)
+scale = Vector2(3.96875, 3.96875)
+texture = ExtResource("2_drdry")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1223862559]
+position = Vector2(49.5, 190)
 shape = SubResource("RectangleShape2D_cjuko")
-disabled = true
-
-[node name="ObsTop" type="Area2D" parent="." unique_id=528167896]
-
-[node name="Sprite2D" type="Sprite2D" parent="ObsTop" unique_id=734574614]
-texture = ExtResource("2_drdry")
-flip_v = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ObsTop" unique_id=509132786]
-position = Vector2(0, -553)
-shape = SubResource("RectangleShape2D_sh7k1")
-
-[node name="ObsBottom" type="Area2D" parent="." unique_id=2108213194]
-
-[node name="Sprite2D" type="Sprite2D" parent="ObsBottom" unique_id=1630282141]
-position = Vector2(0, 679)
-texture = ExtResource("2_drdry")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ObsBottom" unique_id=485788836]
-position = Vector2(0, 685.5)
-shape = SubResource("RectangleShape2D_i4xvc")

@@ -1,12 +1,23 @@
 [gd_scene format=3 uid="uid://dkkd782435bgv"]
 
 [ext_resource type="Script" uid="uid://i71stigy0304" path="res://scripts/game.gd" id="1_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://4uipnj266trc" path="res://scenes/obstacle.tscn" id="2_gee14"]
 [ext_resource type="Texture2D" uid="uid://dchjssyfcbmc3" path="res://assets/textures/background.png" id="2_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://kuk451ixdjp7" path="res://scenes/player.tscn" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://c3alwsjvy6f3v" path="res://scenes/platform.tscn" id="5_iywne"]
+[ext_resource type="Script" uid="uid://dq65a1pyh26yc" path="res://scripts/power_label.gd" id="5_p57ef"]
+[ext_resource type="PackedScene" uid="uid://dwtx7tu2cxrn3" path="res://scenes/killzone.tscn" id="6_p57ef"]
+[ext_resource type="PackedScene" uid="uid://by85f2yk1p1vj" path="res://scenes/winzone.tscn" id="8_gee14"]
+[ext_resource type="AudioStream" uid="uid://badn2k6833mb3" path="res://assets/audio/die.wav" id="8_vtaks"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_u5sy4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0tnpc"]
+size = Vector2(126, 35)
 
 [node name="Game" type="Node2D" unique_id=1919665115]
 script = ExtResource("1_lbhrr")
+obstacle_scene = ExtResource("2_gee14")
 
 [node name="Backgrounds" type="Node" parent="." unique_id=1198976314]
 
@@ -45,17 +56,74 @@ position = Vector2(6275, 483)
 scale = Vector2(7.5546875, 7.5546875)
 texture = ExtResource("2_lbhrr")
 
-[node name="Platform" parent="." unique_id=682576952 instance=ExtResource("5_iywne")]
+[node name="Platforms" type="Node" parent="." unique_id=829293168]
+
+[node name="Platform" parent="Platforms" unique_id=682576952 instance=ExtResource("5_iywne")]
 z_index = 5
-position = Vector2(229, 318)
+position = Vector2(597, 404)
+
+[node name="Platform2" parent="Platforms" unique_id=1377535225 instance=ExtResource("5_iywne")]
+z_index = 5
+position = Vector2(6318, 409)
+
+[node name="Obstacles" type="Node" parent="." unique_id=2117887248]
 
 [node name="Player" parent="." unique_id=1071911256 instance=ExtResource("2_yqjtg")]
 z_index = 10
-position = Vector2(223, 276)
+position = Vector2(593, 375)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1910012009]
 limit_left = 0
 limit_top = 0
+limit_right = 6750
 limit_bottom = 950
 limit_smoothed = true
 position_smoothing_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=943760989]
+
+[node name="PowerLabel" type="Label" parent="CanvasLayer" unique_id=641673941]
+offset_left = 69.0
+offset_top = 50.0
+offset_right = 177.33334
+offset_bottom = 76.66667
+scale = Vector2(2, 2)
+text = "Power: 0/100"
+script = ExtResource("5_p57ef")
+
+[node name="Killzone" parent="." unique_id=2074721822 instance=ExtResource("6_p57ef")]
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=336742144]
+position = Vector2(1308, 1156)
+shape = SubResource("WorldBoundaryShape2D_u5sy4")
+
+[node name="DieSound" type="AudioStreamPlayer2D" parent="Killzone" unique_id=1435355042]
+stream = ExtResource("8_vtaks")
+
+[node name="Winzone" parent="." unique_id=415232906 instance=ExtResource("8_gee14")]
+position = Vector2(6240, 386)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Winzone" unique_id=1824289193]
+position = Vector2(78, 18.5)
+shape = SubResource("RectangleShape2D_0tnpc")
+
+[node name="WinLabel" type="Label" parent="Winzone" unique_id=473913092]
+visible = false
+z_index = 5
+offset_left = 214.0
+offset_top = -120.0
+offset_right = 280.0
+offset_bottom = -97.0
+scale = Vector2(2, 2)
+text = "You win!"
+
+[node name="Label" type="Label" parent="." unique_id=864831436]
+z_index = 5
+offset_left = 127.0
+offset_top = 183.0
+offset_right = 305.5
+offset_bottom = 258.0
+scale = Vector2(2, 2)
+text = "Use Space to toggle flight, WASD or Arrow Keys to navigate."
+autowrap_mode = 2

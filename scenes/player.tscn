@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://hv2ydmi1mda4" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://ct1h3hu7jkbeb" path="res://assets/textures/drone.png" id="2_g2els"]
+[ext_resource type="AudioStream" uid="uid://brvr0ai7xbhxe" path="res://assets/audio/drone.wav" id="3_qhqgy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qhqgy"]
 size = Vector2(58, 27)
@@ -77,3 +78,6 @@ shape = SubResource("RectangleShape2D_qhqgy")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=397759441]
 libraries/ = SubResource("AnimationLibrary_fjrip")
+
+[node name="DroneSound" type="AudioStreamPlayer2D" parent="." unique_id=1687079483]
+stream = ExtResource("3_qhqgy")

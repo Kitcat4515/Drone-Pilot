@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://by85f2yk1p1vj"]
+
+[ext_resource type="Script" uid="uid://b5n5hyrum5bqp" path="res://scripts/winzone.gd" id="1_jpvp6"]
+
+[node name="Winzone" type="Area2D" unique_id=415232906]
+script = ExtResource("1_jpvp6")
+
+[node name="Timer" type="Timer" parent="." unique_id=1177612592]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
